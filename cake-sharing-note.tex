@@ -1,0 +1,243 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.6cm]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\len}{\ell}
+\title{Two remarks on truthful cake sharing without blocking}
+\author{}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For two agents and no blocking, Bei, Lu and Suksompong showed that no truthful, Pareto optimal
+and position oblivious cake sharing mechanism has a positive egalitarian ratio, and asked whether
+Pareto optimality is needed. We show that it is not (Theorem~1). We also show that an anonymous
+truthful mechanism with a small budget that merely gives both agents positive utility in every
+instance cannot be position oblivious (Theorem~2). Whether such a mechanism exists at all, without
+position obliviousness, remains open; this is MathOverflow question 373657.
+\end{abstract}
+
+\section{Setting and results}
+
+The cake is $[0,1]$ and $\len$ denotes length. A \emph{piece} is a non-empty union of finitely many
+closed intervals of positive length inside $[0,1]$; $\U$ is the set of pieces. We follow the model
+of~\cite{BLS} for two agents without blocking. Agent $i$ desires a piece $W_i$. For a budget
+$\alpha\in(0,1)$, a mechanism $M$ assigns to each instance $(W_1,W_2)$ a piece $A=M(W_1,W_2)$ with
+$\len(A)\le\alpha$, and agent $i$ gets utility $u_i=\len(A\cap W_i)$. The mechanism is
+\emph{truthful} if for all pieces $W_1,W_2,X$
+\[
+ \len\bigl(M(X,W_2)\cap W_1\bigr)\le \len\bigl(M(W_1,W_2)\cap W_1\bigr),\qquad
+ \len\bigl(M(W_1,X)\cap W_2\bigr)\le \len\bigl(M(W_1,W_2)\cap W_2\bigr).
+\]
+The \emph{state} of an instance is $(p,q,c)=\bigl(\len(W_1\setminus W_2),\len(W_2\setminus W_1),
+\len(W_1\cap W_2)\bigr)$. The mechanism is \emph{position oblivious} \cite[Definition~4.5]{BLS} if
+the utilities depend only on the state: $u_i=\Phi_i(p,q,c)$. Its \emph{egalitarian ratio}
+\cite[Definition~4.1]{BLS} is the infimum of $\min_i u_i/\len(W_i)$ over all instances.
+
+\begin{theorem}\label{thm:one}
+Let $\alpha\in(0,1)$. No truthful and position oblivious mechanism for two agents without blocking
+has a positive egalitarian ratio.
+\end{theorem}
+
+Theorem~6.2 of \cite{BLS} is the same statement with Pareto optimality as an additional
+hypothesis; the concluding section of \cite{BLS} asks whether that hypothesis can be removed.
+
+For the second result we use the formulation of the MathOverflow question~\cite{MO}.
+
+\begin{theorem}\label{thm:two}
+Let $0<\varepsilon\le\frac14$ and let $f\colon\U\times\U\to\U$ satisfy, for all $A,B,X\in\U$,
+\begin{itemize}
+\item[\textup{(a)}] $f(A,B)=f(B,A)$;
+\item[\textup{(b)}] $\len(f(A,B))<\varepsilon$;
+\item[\textup{(c)}] $\len(f(A,B)\cap A)>0$;
+\item[\textup{(d)}] $\len(f(X,B)\cap A)\le\len(f(A,B)\cap A)$.
+\end{itemize}
+Then $f$ is not position oblivious: there is no function $\Phi$ with
+$\len(f(A,B)\cap A)=\Phi\bigl(\len(A\setminus B),\len(B\setminus A),\len(A\cap B)\bigr)$ for all
+$A,B\in\U$.
+\end{theorem}
+
+In the language above, $f$ is an anonymous truthful mechanism with budget below $\frac14$ in which
+both agents get positive utility in every instance; no uniform lower bound on utilities is assumed.
+Question~\cite{MO} asks whether any $f$ with (a)--(d) exists (for $\varepsilon=10^{-4}$). That
+question remains open; Theorem~\ref{thm:two} only excludes the position oblivious ones.
+
+\begin{remark}
+The requirement that outcomes are \emph{finite} unions of intervals is essential. If $W$ is a dense
+open subset of $[0,1]$ with $\len(W)<\varepsilon$, then $f(A,B)=(A\cup B)\cap W$ satisfies (a)--(d):
+each point is selected exactly when it lies in $W$ and somebody reports it, so reporting truthfully
+is optimal point by point. But $(A\cup B)\cap W$ is a union of infinitely many intervals.
+\end{remark}
+
+\section{Four lemmas}
+
+Let $f\colon\U\times\U\to\U$ satisfy (d), and write $u(A;B)=\len(f(A,B)\cap A)$. Inclusions between
+sets are meant up to sets of length $0$.
+
+\begin{lemma}[pieces of an outcome are fully served]\label{L1}
+If $T\in\U$ and $T\subseteq f(A,B)$, then $u(T;B)=\len(T)$.
+\end{lemma}
+\begin{proof}
+By (d) for the true set $T$ and the report $A$: $u(T;B)\ge\len(f(A,B)\cap T)=\len(T)$.
+\end{proof}
+
+\begin{lemma}[monotonicity]\label{L2}
+If $X\subseteq A$ are pieces, then $u(X;B)\le u(A;B)\le u(X;B)+\len(A\setminus X)$.
+\end{lemma}
+\begin{proof}
+By (d) for the true set $A$ and the report $X$,
+$u(A;B)\ge\len(f(X,B)\cap A)\ge u(X;B)$. By (d) for the true set $X$ and the report $A$,
+$u(X;B)\ge\len(f(A,B)\cap X)\ge u(A;B)-\len(A\setminus X)$.
+\end{proof}
+
+\begin{lemma}[exact absorption]\label{L3}
+Let $A,B,D\in\U$ with $\len(D\cap A)=0$ and $D\subseteq f(A,B)$. Then
+$u(A\cup D;B)=u(A;B)+\len(D)$.
+\end{lemma}
+\begin{proof}
+By (d) for the true set $A\cup D$ and the report $A$,
+$u(A\cup D;B)\ge\len\bigl(f(A,B)\cap(A\cup D)\bigr)=u(A;B)+\len(D)$. By (d) for the true set $A$
+and the report $A\cup D$, $\len\bigl(f(A\cup D,B)\cap A\bigr)\le u(A;B)$, and
+$\len\bigl(f(A\cup D,B)\cap D\bigr)\le\len(D)$.
+\end{proof}
+
+\begin{lemma}[universal capacity]\label{L4}
+If $f$ also satisfies \textup{(a)}, then $\len(f(A,B)\cap X)\le u(X;X)$ for all $A,B,X\in\U$.
+\end{lemma}
+\begin{proof}
+$\len(f(A,B)\cap X)\le\len(f(X,B)\cap X)=\len(f(B,X)\cap X)\le\len(f(X,X)\cap X)$, by (d), (a)
+and (d).
+\end{proof}
+
+For a mechanism $M$ as in Theorem~\ref{thm:one}, Lemma~\ref{L3} holds for each agent separately:
+it only uses that agent's truthfulness.
+
+\section{Proof of Theorem~\ref{thm:one}}
+
+Suppose $M$ is truthful and position oblivious with egalitarian ratio $\rho>0$, so
+$u_i\ge\rho\,\len(W_i)$ in every instance. Put $L=(1-\alpha)/2$ and $\theta=\rho L>0$.
+
+\smallskip\noindent\textbf{Absorption.}
+Let $(W_1,W_2)$ have state $(p,q,c)$ and outcome $A$, and let $0\le h\le\Phi_2(p,q,c)-c$. Then
+\begin{equation}\label{abs1}
+ \Phi_1(p,\,q-h,\,c+h)=\Phi_1(p,q,c)+h .
+\end{equation}
+Indeed, $\len\bigl(A\cap(W_2\setminus W_1)\bigr)\ge u_2-\len(A\cap W_1\cap W_2)\ge\Phi_2(p,q,c)-c\ge h$.
+Since $A$ and $W_2$ are closed, the closure of $A\cap(W_2\setminus W_1)$ lies in $A\cap W_2$ and
+meets $W_1$ in finitely many points; so for $h>0$ it contains a piece $D$ with $\len(D)=h$ and
+$\len(D\cap W_1)=0$. The instance $(W_1\cup D,W_2)$ has state $(p,q-h,c+h)$, and
+Lemma~\ref{L3} for agent~1 gives $u_1=\Phi_1(p,q,c)+h$ there. Symmetrically,
+\begin{equation}\label{abs2}
+ \Phi_2(p-h,\,q,\,c+h)=\Phi_2(p,q,c)+h\qquad\text{for }0\le h\le\Phi_1(p,q,c)-c .
+\end{equation}
+
+\smallskip\noindent\textbf{Claim.} \emph{For every state with $p,q\ge L$ we have
+$\Phi_1(p,q,c)\ge c+\theta$ and $\Phi_2(p,q,c)\ge c+\theta$.}
+
+We use induction on $\lceil c/\theta\rceil$. For $c=0$, $\Phi_i\ge\rho\,\len(W_i)\ge\rho L=\theta$.
+Let $c>0$, $h=\min(c,\theta)$ and $z=(p,q+h,c-h)$. The state $z$ has the same total $p+q+c$, its
+private lengths are at least $L$, and $\lceil (c-h)/\theta\rceil<\lceil c/\theta\rceil$. By
+induction $\Phi_2(z)-(c-h)\ge\theta\ge h$, so \eqref{abs1} applied at $z$ gives
+$\Phi_1(p,q,c)=\Phi_1(z)+h\ge(c-h)+\theta+h$. The bound for $\Phi_2$ follows in the same way from
+$z'=(p+h,q,c-h)$ and \eqref{abs2}.
+
+\smallskip\noindent\textbf{Contradiction.}
+The state $(L,L,\alpha)$ exists because $2L+\alpha=1$. There
+$u_1=\Phi_1(L,L,\alpha)\ge\alpha+\theta>\alpha\ge\len(A)\ge u_1$. \qed
+
+\section{Proof of Theorem~\ref{thm:two}}
+
+Assume $f$ satisfies (a)--(d) and $u(A;B)=\Phi\bigl(\len(A\setminus B),\len(B\setminus A),
+\len(A\cap B)\bigr)$. Here a state $(p,q,c)$ lists the private length of the first set, the private
+length of the second set, and the common length. Let $I=[0,1]$ and $m_0=u(I;I)$; by (b) and (c),
+$0<m_0<\varepsilon$.
+
+\smallskip\noindent\textbf{Step 1.} \emph{$\sigma(x):=\Phi(0,0,x)=\min(x,m_0)$ for $0<x\le1$.}
+Note $\sigma(x)=u(X;X)$ when $\len(X)=x$. If $Y\subseteq X$ then $u(Y;Y)\le u(X;Y)\le u(X;X)$ by
+Lemmas~\ref{L2} and~\ref{L4}; so $\sigma$ is non-decreasing, $\sigma\le\sigma(1)=m_0$, and
+trivially $\sigma(x)\le x$. For $0<t\le m_0$ take a piece $T\subseteq f(I,I)$ with $\len(T)=t$.
+Then $u(T;I)=t$ by Lemma~\ref{L1} and $u(T;I)\le u(T;T)=\sigma(t)$ by Lemma~\ref{L4}; hence
+$\sigma(t)=t$. For $x\ge m_0$, $m_0=\sigma(m_0)\le\sigma(x)\le m_0$.
+
+\smallskip\noindent\textbf{Step 2.} \emph{$\Phi(0,a-t,t)=t$ whenever $0<t\le\min(a,m_0)$.}
+Take $\len(X)=a$. The set $f(X,X)\cap X$ has length $\sigma(a)\ge t$, so it contains a piece $T$
+with $\len(T)=t$; Lemma~\ref{L1} gives $u(T;X)=t$, and $(T,X)$ has state $(0,a-t,t)$.
+
+Consequently, \emph{at every state with $c\le m_0$ both utilities are at least $c$}: for $c>0$ let
+$C$ be the union of the non-degenerate intervals of $A\cap B$; then $C\subseteq A$, $(C,B)$ has
+state $(0,\len(B)-c,c)$, and $u(A;B)\ge u(C;B)=c$ by Lemma~\ref{L2}.
+
+\smallskip\noindent\textbf{Step 3.} \emph{The utility does not depend on one's own private length.}
+For $0<\beta<1$ and $0\le c\le\min(\beta,m_0)$ let
+\[
+ e(\beta,c)=\sup\bigl\{\Phi(p',\beta-c,c)-c\;:\;0\le p'\le1-\beta,\ p'+c>0\bigr\}\ \ge0 .
+\]
+We claim that for all $0\le p\le1-\beta$ with $p+c>0$,
+\begin{equation}\label{formula}
+ \Phi(p,\beta-c,c)=c+\min\bigl(p,e(\beta,c)\bigr).
+\end{equation}
+Let $(A',B)$ have state $(p',\beta-c,c)$ and $S'=f(A',B)$. Put $E'=u(A';B)-c\ge0$. Then
+$\len\bigl(S'\cap(A'\setminus B)\bigr)\ge E'$, and $\len(S'\cap B)=u(B;A')\ge c$ by (a) and the
+consequence of Step~2. Let $0\le t\le E'$ with $t+c>0$. Choose pieces (or empty sets, when the
+length is $0$) $T_1\subseteq S'$ inside the closure of $A'\setminus B$ with $\len(T_1)=t$ and
+$\len(T_1\cap B)=0$, and $T_2\subseteq S'\cap B$ with $\len(T_2)=c$. Then $T=T_1\cup T_2$ is a piece
+contained in $S'$, so $u(T;B)=t+c$ by Lemma~\ref{L1}; since $(T,B)$ has state $(t,\beta-c,c)$,
+this says $\Phi(t,\beta-c,c)=t+c$. If $p\ge t$, a piece $A$ with state $(p,\beta-c,c)$ against $B$
+contains a piece with the same common part and private length $t$, and Lemma~\ref{L2} gives
+$\Phi(p,\beta-c,c)\ge t+c$. Hence $\Phi(p,\beta-c,c)-c\ge\min(p,E')$ for every admissible $p'$, and
+therefore $\ge\min(p,e(\beta,c))$. Conversely $\Phi(p,\beta-c,c)-c\le e(\beta,c)$ by definition, and
+it is $\le p$ because $u(A;B)\le\len(A)=p+c$.
+
+Let $\theta(\beta)=e(\beta,0)=\sup_p\Phi(p,\beta,0)$. By (c), $\theta(\beta)>0$. By Lemma~\ref{L4}
+and Step~1, $\Phi\le m_0$, so $e(\beta,c)\le m_0-c$.
+
+\smallskip\noindent\textbf{Step 4.} \emph{Let $2\varepsilon\le\beta\le\frac12$, $0\le c<m_0$ and
+$0\le h\le\min\bigl(e(\beta,c),m_0-c\bigr)$. Then $e(\beta,c+h)=e(\beta,c)$.}
+Put $q=\beta-c$; then $q>\varepsilon>m_0\ge e(\beta,c)$. The symmetric state $(q,q,c)$ exists since
+$2q+c=2\beta-c\le1$; let $(A,B)$ realise it and $S=f(A,B)$. By \eqref{formula},
+$u(A;B)=c+e(\beta,c)$, and $u(B;A)=\Phi(q,q,c)=u(A;B)$. Hence, using (a),
+$\len\bigl(S\cap(B\setminus A)\bigr)\ge u(B;A)-c=e(\beta,c)\ge h$. For $h>0$ choose a piece
+$D\subseteq S$ inside the closure of $B\setminus A$ with $\len(D)=h$ and $\len(D\cap A)=0$. By
+Lemma~\ref{L3}, $u(A\cup D;B)=c+h+e(\beta,c)$. The pair $(A\cup D,B)$ has state $(q,q-h,c+h)$, and
+still $\len(B)=\beta$, so by \eqref{formula} the same number equals
+$(c+h)+\min\bigl(q,e(\beta,c+h)\bigr)$. As $e(\beta,c)<q$, this forces $e(\beta,c+h)=e(\beta,c)$.
+
+\smallskip\noindent\textbf{Step 5.}
+Fix $\beta\in[2\varepsilon,\frac12]$ and let $\theta=\theta(\beta)>0$. We have $e(\beta,0)=\theta$,
+and whenever $e(\beta,c)=\theta$ with $c<m_0$, Step~4 gives $e(\beta,c')=\theta$ for all
+$c'\in[c,\min(c+\theta,m_0)]$. After finitely many steps $e(\beta,m_0)=\theta>0$, contradicting
+$e(\beta,m_0)\le m_0-m_0=0$. \qed
+
+\begin{remark}
+Finiteness of the number of intervals enters only through Lemma~\ref{L1}: a piece of an outcome is
+itself an admissible report. Position obliviousness is used to transfer ``fully served'' to other
+sets with the same lengths (Step~3), and to know the opponent's utility at a symmetric state
+(Step~4); a proof for general $f$ would need a substitute for both.
+\end{remark}
+
+\section{How this was checked}
+
+The arguments in this note were found with an AI system (Claude, by Anthropic). They were then
+checked in three ways. Lemmas~\ref{L3} and~\ref{L4}, the induction in the proof of
+Theorem~\ref{thm:one}, and Steps~4--5 of the proof of Theorem~\ref{thm:two} (with the lemmas as
+hypotheses) were formalised in Lean~4 with Mathlib. Both proofs were read line by line by a second,
+independent instance of the same system, which also compared the hypotheses of
+Theorem~\ref{thm:one} with Definitions~4.1 and~4.5 of \cite{BLS}. Finally, finite analogues with
+$3$ to $6$ atoms were tested with a SAT solver: the hypotheses of each theorem are unsatisfiable
+there and become satisfiable when positivity or the budget (or, for Theorem~\ref{thm:two},
+symmetry) is dropped. Steps~1--3 of the proof of Theorem~\ref{thm:two} have not been formalised.
+We have not searched the literature after 2022 exhaustively for Theorem~\ref{thm:one}.
+
+\begin{thebibliography}{9}
+\bibitem{BLS} X.~Bei, X.~Lu and W.~Suksompong, \emph{Truthful cake sharing}, Social Choice and
+Welfare \textbf{64} (2025), 309--343; arXiv:2112.05632.
+\bibitem{MO} MathOverflow question 373657, \texttt{https://mathoverflow.net/questions/373657}.
+\end{thebibliography}
+\end{document}
